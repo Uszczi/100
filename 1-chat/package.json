@@ -1,8 +1,15 @@
 {
   "name": "1-chat",
+  "version": "1.0.0",
+  "description": "Real-time chat application with rooms using WebSocket and SQLite",
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "scripts": {
+    "start": "bun run index.ts",
+    "dev": "bun run --watch index.ts",
+    "client": "bun run cli.ts"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
