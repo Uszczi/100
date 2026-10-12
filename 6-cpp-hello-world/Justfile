@@ -1,0 +1,19 @@
+build_dir := "build"
+
+configure:
+    cmake -S . -B {{build_dir}} -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+build: configure
+    cmake --build {{build_dir}} --parallel
+
+test: build
+    ctest --test-dir {{build_dir}} --output-on-failure
+
+run: build
+    ./{{build_dir}}/tcplistener
+
+serve: build
+    ./{{build_dir}}/tcplistener | tee /tmp/tcplistener.txt
+
+httpserver: build
+    ./{{build_dir}}/httpserver
